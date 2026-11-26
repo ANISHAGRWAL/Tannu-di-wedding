@@ -125,9 +125,9 @@ window.WEDDING_CONFIG = {
   },
 
   music: {
-    audioSrc: "",
+    audioSrc: "assets/audio/bg.m4a",
     title: "Royal Wedding Instrumental",
-    defaultVolume: 0.30
+    defaultVolume: 0.35
   },
 
   rsvp: {

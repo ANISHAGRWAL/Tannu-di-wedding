@@ -218,19 +218,55 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("closing-families-title").textContent = cfg.couple.familiesClosing;
 
   /* ------------------------------------------------------------------------
-     2. Opening Split-Door Reveal (opening.png) — Music & SFX Always On
+     2. Coded Cover Automatic Door-Opening + Slow Fade Reveal
      ------------------------------------------------------------------------ */
   const coverEl = document.getElementById("royal-cover");
-  const openGateBtn = document.getElementById("open-gate-btn");
+  const coverTpl = document.getElementById("coded-cover-tpl");
+  const seamlessFace = document.getElementById("cover-seamless");
+  const leftFace = document.getElementById("cover-face-left");
+  const rightFace = document.getElementById("cover-face-right");
+
+  if (coverTpl && seamlessFace && leftFace && rightFace) {
+    seamlessFace.appendChild(coverTpl.content.cloneNode(true));
+    leftFace.appendChild(coverTpl.content.cloneNode(true));
+    rightFace.appendChild(coverTpl.content.cloneNode(true));
+  }
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bgMusicEl = document.getElementById("bg-music");
   let hasOpened = false;
 
-  openGateBtn.addEventListener("click", () => {
+  const unlockEvents = ["touchstart", "pointerdown", "pointerup", "touchend", "click", "keydown"];
+
+  function stopUnlockListeners() {
+    unlockEvents.forEach((evt) => document.removeEventListener(evt, ensureAudioStarted));
+  }
+
+  if (bgMusicEl) {
+    bgMusicEl.volume = typeof cfg.music.defaultVolume === "number" ? cfg.music.defaultVolume : 0.35;
+    bgMusicEl.addEventListener("playing", stopUnlockListeners);
+  }
+
+  function ensureAudioStarted() {
+    if (audio.isPlaying()) {
+      stopUnlockListeners();
+      return;
+    }
+    audio.play().then((ok) => {
+      if (ok) stopUnlockListeners();
+    });
+  }
+
+  // Start immediately on load at 35% volume (and silently retry on first touch if browser policy blocks unmuted autoplay)
+  ensureAudioStarted();
+  unlockEvents.forEach((evt) => {
+    document.addEventListener(evt, ensureAudioStarted, { passive: true });
+  });
+
+  function triggerAutoOpen() {
     if (hasOpened) return;
     hasOpened = true;
-
-    audio.playOpeningCeremonyFX();
-    setTimeout(() => audio.play(), 420);
+    ensureAudioStarted();
 
     if (reducedMotion) {
       coverEl.classList.add("is-hidden");
@@ -244,7 +280,26 @@ document.addEventListener("DOMContentLoaded", () => {
       coverEl.classList.add("is-hidden");
       document.body.classList.remove("is-cover-locked");
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-    }, 980);
+    }, 2850);
+  }
+
+  // Wait briefly for cover images/fonts to settle, hold gently, then swing doors & slow-fade out
+  const coverImgs = Array.from(coverEl.querySelectorAll("img"));
+  const waitCoverImgs = Promise.all(
+    coverImgs.map((img) => (img.complete ? Promise.resolve() : new Promise((r) => {
+      img.addEventListener("load", r, { once: true });
+      img.addEventListener("error", r, { once: true });
+    })))
+  );
+  Promise.race([waitCoverImgs, new Promise((r) => setTimeout(r, 1400))]).then(() => {
+    setTimeout(triggerAutoOpen, 1750);
+  });
+
+  // Also allow opening immediately if a guest taps the card during the brief pause
+  coverEl.addEventListener("click", () => {
+    audio.playOpeningCeremonyFX();
+    ensureAudioStarted();
+    triggerAutoOpen();
   });
 
   /* ------------------------------------------------------------------------

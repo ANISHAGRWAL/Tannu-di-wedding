@@ -60,8 +60,8 @@ window.InvitationBook = (() => {
         if (curtains.length) {
           gsap.fromTo(
             curtains,
-            { scaleX: 1.15, opacity: 0.7 },
-            { scaleX: 1, opacity: 1, duration: 1.4, ease: "power2.out" }
+            { y: -12, opacity: 0.75 },
+            { y: 0, opacity: 1, duration: 1.4, ease: "power2.out" }
           );
         }
         if (mandap) {
