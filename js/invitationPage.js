@@ -130,25 +130,46 @@ window.InvitationBook = (() => {
           );
         }
       } else if (animType === "festivities-fold") {
-        const cards = section.querySelectorAll(".festivity-card");
-        cards.forEach((card, i) => {
-          gsap.fromTo(
-            card,
-            { y: 42, opacity: 0, rotateX: 8, transformOrigin: "top center" },
-            {
-              y: 0, opacity: 1, rotateX: 0, duration: 1.0, delay: i * 0.1, ease: "power3.out",
-              scrollTrigger: { trigger: card, start: "top 82%", once: true }
+        // Sequential mid-screen scroll unrolling (each scroll stays rolled until its top crosses viewport center)
+        const scrolls = section.querySelectorAll("[data-cloth-scroll]");
+        scrolls.forEach((scrollEl) => {
+          const win = scrollEl.querySelector(".cloth-scroll-window");
+          const ink = scrollEl.querySelector(".cloth-ink-content");
+          const photo = scrollEl.querySelector(".festivity-photo");
+          if (!win) return;
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: scrollEl,
+              start: "top 52%",
+              end: "top 12%",
+              scrub: 0.55,
+              invalidateOnRefresh: true
             }
+          });
+
+          tl.fromTo(
+            win,
+            { clipPath: "inset(0% 0% 96% 0%)", y: -12 },
+            { clipPath: "inset(0% 0% 0% 0%)", y: 0, ease: "none" },
+            0
           );
-          const photo = card.querySelector(".festivity-photo img");
+
+          if (ink) {
+            tl.fromTo(
+              ink,
+              { opacity: 0.15, y: 12 },
+              { opacity: 1, y: 0, ease: "power1.out" },
+              0.15
+            );
+          }
+
           if (photo) {
-            gsap.fromTo(
+            tl.fromTo(
               photo,
-              { scale: 1.09 },
-              {
-                scale: 1, duration: 1.4, ease: "power2.out",
-                scrollTrigger: { trigger: card, start: "top 82%", once: true }
-              }
+              { opacity: 0.1, scale: 0.96 },
+              { opacity: 1, scale: 1, ease: "power1.out" },
+              0.42
             );
           }
         });

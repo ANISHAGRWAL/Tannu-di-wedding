@@ -80,50 +80,56 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCoupleSide(cfg.families.groomSide, "groom-solo-col", groomVectorFallback);
   renderCoupleSide(cfg.families.brideSide, "bride-solo-col", brideVectorFallback);
 
-  // Wedding Festivities Cards (Sangeet + Wedding)
+  // Wedding Festivities — Royal Velvet & Gold Scrolls (scroll-top.png + scroll-bg.png)
   const festStack = document.getElementById("festivity-stack");
-  const curtainSvg = `
-    <svg viewBox="0 0 70 84" fill="none" aria-hidden="true">
-      <path d="M0 0H66Q42 40 20 68Q10 42 0 74Z" fill="#6B0E1B" stroke="#D4AF63" stroke-width="1"/>
-      <line x1="22" y1="54" x2="22" y2="70" stroke="#D4AF63" stroke-width="1.2"/>
-      <circle cx="22" cy="73" r="4" fill="#EBD08A"/>
-    </svg>`;
 
   festStack.innerHTML = cfg.events.map((ev) => {
     const iconSvg = ev.id === "sangeet"
       ? `<svg class="festivity-icon" viewBox="0 0 48 40" fill="none" aria-hidden="true">
-           <circle cx="15" cy="30" r="6" fill="#D4AF63" fill-opacity="0.35" stroke="#6B0E1B" stroke-width="1.5"/>
-           <line x1="19" y1="26" x2="31" y2="9" stroke="#6B0E1B" stroke-width="2" stroke-linecap="round"/>
-           <path d="M35 28V13l8-2v13" stroke="#9B7430" stroke-width="1.5" stroke-linecap="round"/>
-           <circle cx="33" cy="28" r="2.8" fill="#6B0E1B"/><circle cx="41" cy="24" r="2.8" fill="#6B0E1B"/>
+           <circle cx="15" cy="30" r="6" fill="#D4AF63" fill-opacity="0.28" stroke="#EBD08A" stroke-width="1.5"/>
+           <line x1="19" y1="26" x2="31" y2="9" stroke="#EBD08A" stroke-width="2" stroke-linecap="round"/>
+           <path d="M35 28V13l8-2v13" stroke="#D4AF63" stroke-width="1.5" stroke-linecap="round"/>
+           <circle cx="33" cy="28" r="2.8" fill="#EBD08A"/><circle cx="41" cy="24" r="2.8" fill="#EBD08A"/>
          </svg>`
       : `<svg class="festivity-icon" viewBox="0 0 48 40" fill="none" aria-hidden="true">
-           <circle cx="19" cy="22" r="9" stroke="#D4AF63" stroke-width="2.2"/>
-           <circle cx="29" cy="22" r="9" stroke="#9B7430" stroke-width="2.2"/>
-           <path d="M24 7L27 11L24 14L21 11Z" fill="#6B0E1B"/>
+           <circle cx="19" cy="22" r="9" stroke="#EBD08A" stroke-width="2.2"/>
+           <circle cx="29" cy="22" r="9" stroke="#D4AF63" stroke-width="2.2"/>
+           <path d="M24 7L27 11L24 14L21 11Z" fill="#FFF5E4"/>
          </svg>`;
 
     return `
-      <article class="festivity-card">
-        <div class="festivity-header">
-          <div class="festivity-curtains">
-            ${curtainSvg}
-            <span style="transform:scaleX(-1); display:inline-block;">${curtainSvg}</span>
+      <article class="cloth-scroll" data-cloth-scroll>
+        <img src="assets/images/scroll-top.png" alt="" class="scroll-top-img" aria-hidden="true" />
+
+        <div class="cloth-scroll-window">
+          <div class="cloth-scroll-sheet">
+            <div class="cloth-ink-content">
+              ${iconSvg}
+              <h3 class="festivity-title">${ev.title}</h3>
+              <div class="festivity-hi">${ev.hindiTitle}</div>
+              <div class="cloth-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+              <div class="festivity-meta">
+                <span>📅 ${ev.date}</span>
+                <span>🕒 ${ev.time}</span>
+              </div>
+              <p class="cloth-desc">${ev.description}</p>
+            </div>
+            <div class="festivity-photo">
+              <img src="${ev.photo}" alt="${ev.photoAlt}" style="object-position:${ev.photoPos};" loading="lazy" />
+            </div>
           </div>
-          ${iconSvg}
-          <h3 class="festivity-title">${ev.title}</h3>
-          <div class="festivity-hi">${ev.hindiTitle}</div>
-          <div class="festivity-meta">
-            <span>📅 ${ev.date}</span>
-            <span>🕒 ${ev.time}</span>
-          </div>
-        </div>
-        <div class="festivity-photo">
-          <img src="${ev.photo}" alt="${ev.photoAlt}" style="object-position:${ev.photoPos};" loading="lazy" />
         </div>
       </article>
     `;
   }).join("");
+
+  festStack.querySelectorAll("img").forEach((img) => {
+    if (!img.complete) {
+      img.addEventListener("load", () => {
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      }, { once: true });
+    }
+  });
 
   // Gallery 2x2 Mosaic + Lightbox
   const galleryGrid = document.getElementById("gallery-grid");

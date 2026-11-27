@@ -39,7 +39,7 @@ window.WEDDING_CONFIG = {
       name: "Tannu",
       soloImg: "assets/images/tannu.jpeg",
       relationLabel: "Daughter of",
-      parents: ["Mrs. Neel Modi", "Late Dilip Kumar Modi"],
+      parents: ["Mrs. Nilu Modi", "Late Dilip Kumar Modi"],
       grandparentsLabel: "Granddaughter of",
       grandparents: ["Late Jai Devi", "Late Purushottam Lal Modi"]
     }
@@ -74,7 +74,7 @@ window.WEDDING_CONFIG = {
       isoEndUTC: "20270119T183000Z",
       gcalStart: "20270119T190000",
       gcalEnd: "20270119T235900",
-      photo: "assets/images/couple-1.jpg",
+      photo: "assets/images/couple-1.jpeg",
       photoAlt: "Akash and Tannu in warm evening light",
       photoPos: "center 22%",
       description:
@@ -104,7 +104,7 @@ window.WEDDING_CONFIG = {
         pos: "center 46%"
       },
       {
-        src: "assets/images/couple-1.jpg",
+        src: "assets/images/couple-1.jpeg",
         alt: "Akash and Tannu with engagement floral garlands",
         caption: "Celebrations filled with garlands & blessings",
         pos: "center 18%"
