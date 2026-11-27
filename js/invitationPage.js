@@ -75,27 +75,42 @@ window.InvitationBook = (() => {
           );
         }
       } else if (animType === "jharokha-story") {
+        const frame = section.querySelector(".jharokha-frame-wrap") || section;
         const mask = section.querySelector(".jharokha-mask-reveal");
         const leftShutter = section.querySelector(".shutter-left");
         const rightShutter = section.querySelector(".shutter-right");
         const cells = section.querySelectorAll(".cd-cell");
 
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: section, start: "top 72%", once: true }
-        });
+        const tl = gsap.timeline({ paused: true });
 
         if (leftShutter && rightShutter) {
-          tl.to(leftShutter, { xPercent: -96, opacity: 0.06, duration: 2.1, ease: "power2.inOut" }, 0.1)
-            .to(rightShutter, { xPercent: 96, opacity: 0.06, duration: 2.1, ease: "power2.inOut" }, 0.1);
+          tl.to(leftShutter, { xPercent: -96, opacity: 0.06, duration: 2.8, ease: "power2.inOut" }, 0.45)
+            .to(rightShutter, { xPercent: 96, opacity: 0.06, duration: 2.8, ease: "power2.inOut" }, 0.45);
         }
         if (mask) {
           tl.fromTo(
             mask,
             { clipPath: "inset(14% 16% 14% 16% round 160px 160px 12px 12px)", scale: 1.07 },
-            { clipPath: "inset(0% 0% 0% 0% round 160px 160px 12px 12px)", scale: 1, duration: 2.2, ease: "power2.out" },
-            0.18
+            { clipPath: "inset(0% 0% 0% 0% round 160px 160px 12px 12px)", scale: 1, duration: 3.0, ease: "power2.out" },
+            0.55
           );
         }
+
+        const startWhenReady = () => {
+          if (document.body.classList.contains("is-cover-locked")) {
+            window.addEventListener("cover:opened", () => tl.play(), { once: true });
+          } else {
+            tl.play();
+          }
+        };
+
+        ScrollTrigger.create({
+          trigger: frame,
+          start: "center 58%",
+          once: true,
+          onEnter: startWhenReady
+        });
+
         if (cells.length) {
           gsap.fromTo(
             cells,

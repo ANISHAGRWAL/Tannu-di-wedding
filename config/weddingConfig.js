@@ -6,7 +6,7 @@ window.WEDDING_CONFIG = {
     groom: "Akash",
     bride: "Tannu",
     displayNames: "Akash & Tannu",
-    familiesClosing: "The Bhartiya & Modi Families"
+    familiesClosing: "The Bhartia & Modi Families"
   },
 
   weddingDate: {
@@ -31,9 +31,9 @@ window.WEDDING_CONFIG = {
       name: "Akash",
       soloImg: "assets/images/akash.png", // Set to "assets/images/akash.jpg" (or .jpeg/.png) once Akash's solo photo is added
       relationLabel: "Son of",
-      parents: ["Mrs. Nisha Bhartiya", "Mr. Rajesh Bhartiya"],
+      parents: ["Mrs. Nisha Bhartia", "Mr. Rajesh Bhartia"],
       grandparentsLabel: "Grandson of",
-      grandparents: ["Late Geeta Devi", "Late Parmeshwar Lal Bhartiya"]
+      grandparents: ["Late Geeta Devi", "Late Parmeshwar Lal Bhartia"]
     },
     brideSide: {
       name: "Tannu",

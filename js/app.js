@@ -277,6 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (reducedMotion) {
       coverEl.classList.add("is-hidden");
       document.body.classList.remove("is-cover-locked");
+      window.dispatchEvent(new CustomEvent("cover:opened"));
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       return;
     }
@@ -285,6 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       coverEl.classList.add("is-hidden");
       document.body.classList.remove("is-cover-locked");
+      window.dispatchEvent(new CustomEvent("cover:opened"));
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     }, 2850);
   }
