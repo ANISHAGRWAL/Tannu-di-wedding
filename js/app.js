@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   jharokhaImg.alt = cfg.photos.jharokha.alt;
   document.getElementById("story-caption-text").textContent = cfg.photos.jharokha.caption;
 
-  // Solo images for Meet the Bride & Groom (uses explicit config path; zero 404 console noise)
+  // Solo images for Meet the Groom & Bride (uses explicit config path; zero 404 console noise)
   function setSoloVisual(containerEl, soloImgPath, personName, fallbackSvg) {
     if (!soloImgPath) {
       containerEl.innerHTML = fallbackSvg;
@@ -288,7 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.classList.remove("is-cover-locked");
       window.dispatchEvent(new CustomEvent("cover:opened"));
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-    }, 2850);
+    }, 4850);
   }
 
   // Wait briefly for cover images/fonts to settle, hold gently, then swing doors & slow-fade out
@@ -323,28 +323,56 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast
   );
 
-  const shareUrl = window.location.href;
-  const shareText = `You are warmly invited to the wedding celebrations of ${cfg.couple.displayNames} on ${cfg.weddingDate.displayFull} at ${cfg.venue.name}, Madhupur.`;
-  document.getElementById("whatsapp-rsvp-btn").href =
-    `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+  const shareCfg = cfg.share || {};
+  const shareUrl = shareCfg.url || "https://akashwedstannu.netlify.app/";
+  const shareMessage = shareCfg.message || `You are warmly invited to the wedding celebrations of ${cfg.couple.displayNames} on ${cfg.weddingDate.displayFull} at ${cfg.venue.name}, Madhupur.\n${shareUrl}`;
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
 
-  document.getElementById("share-invite-btn").addEventListener("click", async () => {
-    audio.playSubtleChime();
-    if (navigator.share) {
+  const whatsappRsvpBtn = document.getElementById("whatsapp-rsvp-btn");
+  if (whatsappRsvpBtn) whatsappRsvpBtn.href = whatsappHref;
+
+  const shareWhatsappBtn = document.getElementById("share-whatsapp-btn");
+  if (shareWhatsappBtn) shareWhatsappBtn.href = whatsappHref;
+
+  async function copyShareMessage() {
+    try {
+      await navigator.clipboard.writeText(shareMessage);
+      showToast("Invitation message & link copied!");
+    } catch {
       try {
-        await navigator.share({ title: `${cfg.couple.displayNames} — Wedding Invitation`, text: shareText, url: shareUrl });
-        return;
+        const ta = document.createElement("textarea");
+        ta.value = shareMessage;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Invitation message & link copied!");
       } catch {
-        // Cancelled
+        showToast(`Copy link to share: ${shareUrl}`);
       }
     }
-    try {
-      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-      showToast("Invitation link copied to share!");
-    } catch {
-      showToast("Copy this URL to share with family & friends.");
-    }
-  });
+  }
+
+  const shareInviteBtn = document.getElementById("share-invite-btn");
+  if (shareInviteBtn) {
+    shareInviteBtn.addEventListener("click", async () => {
+      audio.playSubtleChime();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${cfg.couple.displayNames} · Wedding Invitation`,
+            text: shareMessage
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      await copyShareMessage();
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {

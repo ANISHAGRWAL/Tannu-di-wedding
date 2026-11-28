@@ -11,17 +11,19 @@
     content="Together with our families, we warmly invite you to the royal wedding celebrations of Akash &amp; Tannu on Tuesday, 19 January 2027 at Shri Agrasen Bhavan, Madhupur." />
 
   <!-- WhatsApp / Open Graph Social Preview -->
+  <link rel="canonical" href="https://akashwedstannu.netlify.app/" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://akashwedstannu.netlify.app/" />
   <meta property="og:title" content="Akash &amp; Tannu · Royal Wedding Invitation · 19 January 2027" />
   <meta property="og:description"
     content="Sangeet Sandhya (18 Jan) &amp; Wedding Ceremony (19 Jan) at Shri Agrasen Bhavan, Madhupur." />
-  <meta property="og:image" content="assets/images/og-preview.jpg" />
+  <meta property="og:image" content="https://akashwedstannu.netlify.app/assets/images/og-preview.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Akash &amp; Tannu · 19 January 2027" />
   <meta name="twitter:description" content="Shri Agrasen Bhavan, Madhupur, Jharkhand" />
-  <meta name="twitter:image" content="assets/images/og-preview.jpg" />
+  <meta name="twitter:image" content="https://akashwedstannu.netlify.app/assets/images/og-preview.jpg" />
 
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%234A0912' stroke='%23D4AF63' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='bold' fill='%23FFF5E4'%3EA%26T%3C/text%3E%3C/svg%3E" />
@@ -32,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles/main.css?v=7" />
+  <link rel="stylesheet" href="styles/main.css?v=9" />
 </head>
 
 <body class="is-cover-locked">
@@ -248,12 +250,12 @@
     </section>
 
     <!-- ====================================================================
-         3. MEET THE BRIDE & GROOM (tannu.jpeg & akash.* + FAMILY NAMES)
+         3. MEET THE GROOM & BRIDE (akash.png & tannu.jpeg + FAMILY NAMES)
          ==================================================================== -->
     <section id="meet-couple" class="royal-section" data-invitation-page data-anim-type="parchment-unroll">
       <div class="parchment-panel">
         <div class="parchment-eyebrow" data-stagger>Meet the</div>
-        <h2 class="parchment-title" data-stagger>Bride &amp; Groom</h2>
+        <h2 class="parchment-title" data-stagger>Groom &amp; Bride</h2>
 
         <div class="couple-arches-grid">
           <div id="groom-solo-col" class="couple-arch-card"></div>
@@ -421,9 +423,15 @@
         <div id="closing-families-title" class="closing-families">The Modi &amp; Bhartia Families</div>
 
 
-        <button type="button" id="share-invite-btn" class="btn btn-crimson-ivory">
-          Share Invitation
-        </button>
+        <div class="closing-share-actions">
+          <button type="button" id="share-invite-btn" class="btn btn-crimson-ivory">
+            Share Invitation
+          </button>
+          <a id="share-whatsapp-btn" class="btn btn-gold-dark" href="https://wa.me/" target="_blank"
+            rel="noopener noreferrer">
+            Share on WhatsApp
+          </a>
+        </div>
       </div>
     </footer>
 
@@ -468,13 +476,13 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
-  <script src="config/weddingConfig.js?v=8" defer></script>
-  <script src="js/audio.js?v=8" defer></script>
-  <script src="js/invitationPage.js?v=8" defer></script>
-  <script src="js/countdown.js?v=8" defer></script>
-  <script src="js/calendar.js?v=8" defer></script>
-  <script src="js/rsvp.js?v=8" defer></script>
-  <script src="js/app.js?v=8" defer></script>
+  <script src="config/weddingConfig.js?v=9" defer></script>
+  <script src="js/audio.js?v=9" defer></script>
+  <script src="js/invitationPage.js?v=9" defer></script>
+  <script src="js/countdown.js?v=9" defer></script>
+  <script src="js/calendar.js?v=9" defer></script>
+  <script src="js/rsvp.js?v=9" defer></script>
+  <script src="js/app.js?v=9" defer></script>
 </body>
 
 </html>

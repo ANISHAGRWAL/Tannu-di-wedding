@@ -3,7 +3,7 @@
  * Distinct scroll-triggered page-opening animations across all sections:
  *  - Hero curtain part + Ganesh & palace silhouette parallax
  *  - Jharokha slow shutter parting + arch mask reveal + countdown cascade
- *  - Parchment scroll unroll for Meet Bride & Groom
+ *  - Parchment scroll unroll for Meet Groom & Bride
  *  - Festivities velvet-curtain card unfold + subtle image settle
  *  - Gallery 2x2 stagger + palace skyline rise
  *  - Venue courtyard mask reveal + action button slide

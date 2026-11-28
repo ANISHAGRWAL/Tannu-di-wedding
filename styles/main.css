@@ -104,7 +104,7 @@ textarea {
   z-index: 900;
   padding: 0;
   background: transparent;
-  transition: opacity 2.2s ease-in-out 0.6s, visibility 2.2s ease-in-out 0.6s;
+  transition: opacity 3.4s ease-in-out 1.4s, visibility 3.4s ease-in-out 1.4s;
 }
 
 .royal-cover.is-opening {
@@ -148,7 +148,7 @@ textarea {
   width: 50%;
   overflow: hidden;
   backface-visibility: hidden;
-  transition: transform 2.45s cubic-bezier(0.22, 0.08, 0.18, 1);
+  transition: transform 4.45s cubic-bezier(0.22, 0.08, 0.18, 1);
   box-shadow: none;
 }
 
@@ -757,7 +757,7 @@ textarea {
 }
 
 /* ==========================================================================
-   3. MEET THE BRIDE & GROOM (IVORY PARCHMENT + SOLO ARCHES)
+   3. MEET THE GROOM & BRIDE (IVORY PARCHMENT + SOLO ARCHES)
    ========================================================================== */
 .parchment-panel {
   background: linear-gradient(180deg, #FFF7E9 0%, #F7E5C9 100%);
@@ -1215,6 +1215,13 @@ textarea.field-control {
   color: var(--crimson);
   line-height: 1.15;
   margin: 6px 0 18px;
+}
+
+.closing-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
 .baraat-procession-svg {

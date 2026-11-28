@@ -5,6 +5,7 @@
  * - Clearly prepared for a future backend endpoint via WEDDING_CONFIG.rsvp.endpoint
  */
 window.initWeddingRSVP = function initWeddingRSVP(formEl, statusBoxEl, onNotify) {
+  if (!formEl || !statusBoxEl) return;
   const cfg = window.WEDDING_CONFIG.rsvp;
   const attendanceRadios = formEl.querySelectorAll('input[name="attendance"]');
   const guestsGroup = formEl.querySelector("[data-guests-group]");
