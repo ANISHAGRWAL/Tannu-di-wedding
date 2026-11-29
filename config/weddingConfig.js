@@ -6,7 +6,7 @@ window.WEDDING_CONFIG = {
     groom: "Akash",
     bride: "Tannu",
     displayNames: "Akash & Tannu",
-    familiesClosing: "The Bhartia & Modi Families"
+    familiesClosing: "Shiv Kumar Modi and families"
   },
 
   weddingDate: {
