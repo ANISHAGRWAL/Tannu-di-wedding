@@ -155,7 +155,7 @@ window.WEDDING_CONFIG = {
       "https://akashwedstannu.netlify.app/",
       "",
       "सप्रेम एवं सादर आमंत्रित,",
-      "*समस्त मोदी एवं भारतीया परिवार* 🙏🏻"
+      "*समस्त मोदी परिवार* 🙏🏻"
     ].join("\n")
   },
 
